@@ -37,4 +37,5 @@ project. Problems that only occur when `-insecure-bmc-tls` or
 
 ## Supported versions
 
-Until the first tagged release, only the `main` branch receives fixes.
+Fixes land on the `main` branch and ship with the next tag. The latest tag,
+`v0.1.0`, gets no backports; no GitHub release has been published yet.
