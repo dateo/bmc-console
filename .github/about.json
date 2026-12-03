@@ -1,0 +1,18 @@
+{
+  "description": "Open the graphical console of a server's management controller (HPE iLO, Dell iDRAC, legacy Supermicro ATEN) in a VNC viewer or in Apache Guacamole, without Java applets or vendor clients.",
+  "homepage": "",
+  "topics": [
+    "apache-guacamole",
+    "bmc",
+    "go",
+    "idrac",
+    "ilo",
+    "ipmi",
+    "kvm",
+    "out-of-band-management",
+    "redfish",
+    "remote-console",
+    "supermicro",
+    "vnc"
+  ]
+}

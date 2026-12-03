@@ -5,13 +5,26 @@ hand someone firmware-level access to a machine.
 
 ## Reporting a vulnerability
 
-Please don't open a public issue. Report it privately through GitHub instead,
-under **Security → Report a vulnerability** on this repository. Tell us which
-version or commit is affected, how to reproduce the problem and what you think
-an attacker could do with it.
+Please don't open a public issue. Report it privately through a GitHub
+security advisory instead:
+
+**<https://github.com/dateo/bmc-console/security/advisories/new>**
+(the repository's **Security** tab → **Report a vulnerability**)
+
+If you cannot use GitHub, e-mail **<info+security@dateo.io>** instead.
+
+Only the maintainers see the report. Tell us which version or commit is
+affected, how to reproduce the problem and what you think an attacker could
+do with it.
 
 We'll confirm we got the report and tell you how the fix is going. If you want
 credit in the advisory, you'll get it.
+
+## Security contacts
+
+| Who | Role | Contact |
+|---|---|---|
+| dateo security | security contact | <info+security@dateo.io>, or a GitHub security advisory (above) |
 
 ## Scope
 

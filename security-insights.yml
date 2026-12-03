@@ -1,0 +1,69 @@
+header:
+  schema-version: 2.2.0
+  last-updated: '2026-12-03'
+  last-reviewed: '2026-12-03'
+  url: https://raw.githubusercontent.com/dateo/bmc-console/main/security-insights.yml
+  comment: >
+    Security Insights for bmc-console, a dateo open-source project at
+    github.com/dateo/bmc-console: a Go module and two commands (bmc-vnc,
+    bmc-broker) that serve BMC consoles as VNC servers.
+
+project:
+  name: bmc-console
+  administrators:
+    - name: Carsten Zeumer
+      social: https://github.com/czeumer
+      primary: true
+  repositories:
+    - name: bmc-console
+      url: https://github.com/dateo/bmc-console
+      comment: The whole project - source, container images, documentation and the issue tracker.
+  vulnerability-reporting:
+    reports-accepted: true
+    bug-bounty-available: false
+    policy: https://github.com/dateo/bmc-console/blob/main/SECURITY.md
+    contact:
+      name: dateo security
+      email: info+security@dateo.io
+      primary: true
+    comment: >
+      Report privately to info+security@dateo.io or through a GitHub security advisory:
+      https://github.com/dateo/bmc-console/security/advisories/new
+  documentation:
+    quickstart-guide: https://github.com/dateo/bmc-console/blob/main/README.md#quick-start
+    detailed-guide: https://github.com/dateo/bmc-console/blob/main/docs/index.md
+
+repository:
+  url: https://github.com/dateo/bmc-console
+  status: active
+  accepts-change-request: true
+  accepts-automated-change-request: false
+  core-team:
+    - name: Carsten Zeumer
+      social: https://github.com/czeumer
+      primary: true
+  documentation:
+    contributing-guide: https://github.com/dateo/bmc-console/blob/main/CONTRIBUTING.md
+    security-policy: https://github.com/dateo/bmc-console/blob/main/SECURITY.md
+  license:
+    url: https://github.com/dateo/bmc-console/blob/main/LICENSE
+    expression: Apache-2.0
+  release:
+    automated-pipeline: false
+    distribution-points:
+      - uri: https://github.com/dateo/bmc-console
+        comment: >
+          Go module (go install / go get) and container images built from the
+          Dockerfile. No GitHub release has been published yet.
+  security:
+    tools:
+      - name: go vet
+        type: SAST
+        rulesets:
+          - default
+        integration:
+          adhoc: true
+          ci: true
+          release: false
+        results: {}
+        comment: On every pull request and push to main, with go test -race.

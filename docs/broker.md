@@ -1,3 +1,18 @@
+---
+type: Reference
+title: "bmc-broker: many BMCs behind one guacd"
+description: "How bmc-broker opens BMC consoles on demand for Guacamole with one-time VNC tickets: flags, the ticket API, the Guacamole connection and the audit log."
+tags: [broker, guacamole, api, tickets]
+status: draft
+timestamp: "2026-12-03T12:00:00Z"
+generated: {by: docs-agent/1, at: "2026-12-03T12:00:00Z"}
+sources:
+  - cmd/bmc-broker/main.go
+  - pkg/broker/api.go
+  - pkg/broker/broker.go
+  - Dockerfile
+---
+
 # bmc-broker: many BMCs behind one guacd
 
 `bmc-vnc` serves one fixed BMC. That works for a handful of servers, but every
@@ -5,11 +20,20 @@ new BMC means another container and a redeploy, and its credentials sit in the
 bridge's environment. `bmc-broker` is the alternative for applications that
 start console sessions on demand:
 
-```
-your app ──(1) POST /v1/tickets {host, credentials} ──────────────────┐
-         ──(2) Guacamole VNC connection 127.0.0.1:5901,               │
-               password = one-time ticket                             ▼
-Guacamole ──► guacd pod [ guacd ──VNC, loopback──► bmc-broker ] ──HTTPS/KVM──► BMC
+```mermaid
+flowchart LR
+  app["Your application"]
+  guac["Guacamole web app"]
+  subgraph pod["guacd pod"]
+    guacd["guacd"]
+    broker["bmc-broker"]
+  end
+  bmc["BMC"]
+  app -- "(1) POST /v1/tickets: host, credentials" --> broker
+  app -- "(2) VNC connection 127.0.0.1:5901, password = one-time ticket" --> guac
+  guac --> guacd
+  guacd -- "VNC, loopback" --> broker
+  broker -- "HTTPS/KVM" --> bmc
 ```
 
 1. Your application, after deciding that the user may open this console, asks
@@ -141,3 +165,10 @@ logged.
 `pkg/broker` contains the same logic for embedding: `broker.New(Config)`, then
 `ServeVNC` on a loopback listener and `Handler(token)` for the API, or call
 `Issue`, `Sessions` and `Close` directly.
+
+# Citations
+
+1. `cmd/bmc-broker/main.go`: the flags, their defaults and the loopback check on `-vnc-listen`.
+2. `pkg/broker/api.go`: the routes, bearer-token authentication and the status codes.
+3. `pkg/broker/broker.go`: tickets, their lifetime, one session per BMC, the limits and the audit log events.
+4. `Dockerfile`: the `broker` image target.
