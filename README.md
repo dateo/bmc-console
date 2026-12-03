@@ -99,9 +99,10 @@ license files under `/licenses`.
 | Dell iDRAC9 | `bmc` | Detected through Redfish; opens the iDRAC web-console session. Upstream reports testing on an R750. If the iDRAC already offers native VNC, guacd can connect to it directly. |
 | Supermicro, legacy ATEN (Hermon) | `aten` | HTTPS CGI login, JNLP ticket, ATEN handshake, Hermon decoder, HID input. Upstream tested on X8DTL-6F (WPCM450, firmware 3.13). Requires `-allow-plain-aten`. ASPEED video and the encrypted KVM socket are not supported. |
 
-If you try other models or firmware, please open an issue with the BMC model,
-the firmware version and what worked: POST, firmware setup, modifier keys,
-mouse buttons, resolution changes, reconnect.
+If you try other models or firmware, please open an issue with the
+[bug report template](https://github.com/dateo/bmc-console/issues/new?template=bug_report.yml)
+and give the BMC model, the firmware version and what worked: POST, firmware
+setup, modifier keys, mouse buttons, resolution changes, reconnect.
 
 ### TLS
 
@@ -172,6 +173,20 @@ and the bridge, with `VNC_PASSWORD` set to the bridge's password.
 
 Live tests against real controllers are skipped unless their environment
 variables are set (see `pkg/idrac/live_test.go` and `pkg/console/live_test.go`).
+
+## Documentation
+
+The guides are in [docs/](docs/index.md): running the bridge with
+[Apache Guacamole](docs/guacamole.md) and the on-demand
+[bmc-broker](docs/broker.md).
+
+## Contributing and reporting bugs
+
+Bug reports, hardware test reports and pull requests are welcome. Open an issue
+with the [bug report template](https://github.com/dateo/bmc-console/issues/new?template=bug_report.yml);
+[CONTRIBUTING.md](CONTRIBUTING.md) explains what a useful report contains and
+how to propose a change. Report security problems privately, as described in
+[SECURITY.md](SECURITY.md).
 
 ## Credits and license
 

@@ -1,3 +1,20 @@
+---
+type: Howto
+title: "Using bmc-console with Apache Guacamole"
+description: "How to run bmc-vnc next to guacd, try it with Docker Compose or Kubernetes, set up the Guacamole connection and TLS, and fix common errors."
+tags: [guacamole, bmc-vnc, deployment, docker, kubernetes]
+status: draft
+timestamp: "2026-12-03T12:00:00Z"
+generated: {by: docs-agent/1, at: "2026-12-03T12:00:00Z"}
+sources:
+  - cmd/bmc-vnc/main.go
+  - pkg/bridge/server.go
+  - examples/guacamole/compose.yaml
+  - examples/guacamole/example.env
+  - examples/guacamole/guacamole-home/user-mapping.xml
+  - examples/kubernetes/guacd-with-bridge.yaml
+---
+
 # Using bmc-console with Apache Guacamole
 
 [Apache Guacamole](https://guacamole.apache.org/) is a remote desktop gateway
@@ -6,9 +23,14 @@ not the proprietary KVM protocols of server management controllers. `bmc-vnc`
 sits in between: it logs in to one BMC, opens its graphical console and offers
 it to guacd as an ordinary VNC server.
 
-```
-browser ──HTTPS──► Guacamole web app ──► guacd ──VNC, loopback──► bmc-vnc ──HTTPS/KVM──► BMC
-                                         └──── same network namespace ────┘
+```mermaid
+flowchart LR
+  browser["Browser"] -- HTTPS --> web["Guacamole web app"]
+  web --> guacd
+  subgraph ns["same network namespace"]
+    guacd["guacd"] -- "VNC, loopback" --> bridge["bmc-vnc"]
+  end
+  bridge -- "HTTPS/KVM" --> bmc["BMC"]
 ```
 
 ## How it fits together
@@ -158,3 +180,10 @@ unencrypted. Use it only on a management network you trust.
 | bridge: `x509: certificate signed by unknown authority` | See [TLS to the BMC](#tls-to-the-bmc). |
 | Session closes when the BMC changes resolution | The VNC client lacks DesktopSize support. guacd supports it; reconnect other viewers. |
 | Second user cannot connect | Expected. One viewer per bridge, and most BMCs allow one console session. |
+
+# Citations
+
+1. `cmd/bmc-vnc/main.go`: the `-listen` loopback check and the 8-byte `VNC_PASSWORD` rule in hardware mode.
+2. `pkg/bridge/server.go`: one viewer at a time and the `viewer authentication failed` error.
+3. `examples/guacamole/compose.yaml`, `example.env` and `guacamole-home/user-mapping.xml`: the Docker Compose example.
+4. `examples/kubernetes/guacd-with-bridge.yaml`: the Kubernetes example.
