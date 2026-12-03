@@ -23,11 +23,11 @@ project:
     bug-bounty-available: false
     policy: https://github.com/dateo/bmc-console/blob/main/SECURITY.md
     contact:
-      name: Carsten Zeumer
-      social: https://github.com/czeumer
+      name: dateo security
+      email: info+security@dateo.io
       primary: true
     comment: >
-      Report privately through a GitHub security advisory:
+      Report privately to info+security@dateo.io or through a GitHub security advisory:
       https://github.com/dateo/bmc-console/security/advisories/new
   documentation:
     quickstart-guide: https://github.com/dateo/bmc-console/blob/main/README.md#quick-start

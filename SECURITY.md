@@ -11,6 +11,8 @@ security advisory instead:
 **<https://github.com/dateo/bmc-console/security/advisories/new>**
 (the repository's **Security** tab → **Report a vulnerability**)
 
+If you cannot use GitHub, e-mail **<info+security@dateo.io>** instead.
+
 Only the maintainers see the report. Tell us which version or commit is
 affected, how to reproduce the problem and what you think an attacker could
 do with it.
@@ -22,7 +24,7 @@ credit in the advisory, you'll get it.
 
 | Who | Role | Contact |
 |---|---|---|
-| Carsten Zeumer ([czeumer](https://github.com/czeumer)) | maintainer | GitHub security advisory (above) |
+| dateo security | security contact | <info+security@dateo.io>, or a GitHub security advisory (above) |
 
 ## Scope
 
