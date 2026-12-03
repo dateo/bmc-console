@@ -1,0 +1,51 @@
+name: Bug report
+description: A console does not open, shows the wrong picture, input does not arrive, or a command fails.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Security problems do not belong here: report them privately, see SECURITY.md.
+        Remove host names, addresses and credentials you do not want public from anything you paste.
+  - type: input
+    id: version
+    attributes:
+      label: bmc-console version
+      description: The release, commit or image tag (`go version -m $(which bmc-vnc)` shows the module version).
+      placeholder: v0.1.0, or commit 025a775
+    validations:
+      required: true
+  - type: input
+    id: bmc
+    attributes:
+      label: BMC
+      description: Vendor, model and firmware version of the management controller.
+      placeholder: HPE ProLiant DL360 Gen10, iLO 5 v3.20
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command and viewer
+      description: What you ran (command, mode, flags without secrets) and the viewer or Guacamole/guacd version.
+      placeholder: bmc-vnc -mode bmc -host ilo.example.net, guacd 1.6.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: The error, a description of the screen, or which keys or mouse actions did not work.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Log output
+      description: The bridge's log lines (and guacd's, if it is involved).
+      render: text
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Since when it happens, whether an earlier version worked, screenshots. For hardware reports, what worked - POST, firmware setup, modifier keys, mouse buttons, resolution changes, reconnect.
