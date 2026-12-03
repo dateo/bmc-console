@@ -12,8 +12,7 @@ also import the packages underneath and build your own console tooling.
 > **Status: prototype.** The protocol code passes its tests against synthetic
 > controllers, and video works on a real HPE iLO 5. Keyboard and mouse input on
 > real hardware, and most firmware variants, have not been tried yet (see
-> [Hardware support](#hardware-support)). APIs may change before the first
-> tagged release.
+> [Hardware support](#hardware-support)). APIs may still change before v1.0.
 
 ## Quick start
 
